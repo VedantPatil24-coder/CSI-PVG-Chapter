@@ -624,8 +624,8 @@ export default function CyberBackground() {
 
     function updateDimensions() {
       if (!canvas || !ctx) return;
-      width = window.innerWidth;
-      height = window.innerHeight;
+      width = canvas.clientWidth || window.innerWidth;
+      height = canvas.clientHeight || window.innerHeight;
       dpr = Math.min(window.devicePixelRatio || 1, 2);
 
       canvas.width = width * dpr;
@@ -731,6 +731,7 @@ export default function CyberBackground() {
     };
 
     window.addEventListener("resize", updateDimensions);
+    window.visualViewport?.addEventListener("resize", updateDimensions);
     window.addEventListener("mousemove", onMouseMove);
     window.addEventListener("touchmove", onTouchMove, { passive: true });
     window.addEventListener("mousedown", onMouseDown);
@@ -1618,6 +1619,7 @@ export default function CyberBackground() {
     return () => {
       cancelAnimationFrame(animId);
       window.removeEventListener("resize", updateDimensions);
+      window.visualViewport?.removeEventListener("resize", updateDimensions);
       window.removeEventListener("mousemove", onMouseMove);
       window.removeEventListener("touchmove", onTouchMove);
       window.removeEventListener("mousedown", onMouseDown);

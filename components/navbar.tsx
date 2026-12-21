@@ -124,8 +124,8 @@ export default function AppNavbar() {
                   }}
                   className={`w-full py-2.5 px-3 rounded-lg text-sm font-medium transition-colors flex items-center justify-between ${
                     isActive
-                      ? "bg-white/10 text-white font-semibold"
-                      : "text-neutral-300 hover:text-white hover:bg-white/5"
+                      ? "bg-white/15 text-white font-semibold"
+                      : "text-neutral-100 hover:text-white hover:bg-white/10"
                   }`}
                 >
                   <span className="relative inline-block">

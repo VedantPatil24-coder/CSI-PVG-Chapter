@@ -4,8 +4,8 @@
 #cyber-bg-canvas {
   position: fixed;
   inset: 0;
-  width: 100vw;
-  height: 100vh;
+  width: 100%;
+  height: 100%;
   z-index: -1;
   background: #01050b;
 }
@@ -2518,4 +2518,27 @@ body::before {
   .nav > .brand { margin-right: auto; }
   .mobile-menu-button { order: 2; }
   .college-brand-logo { order: 3; margin-left: 0; }
+}
+
+/* Mobile & viewport overflow guard: keep decorative hero glow inside bounds so the background fills 100% width without a right-side gap. */
+html, body, main {
+  overflow-x: clip;
+  max-width: 100%;
+}
+.hero {
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr);
+  overflow-x: clip;
+  overflow-y: visible;
+}
+.hero-copy {
+  min-width: 0;
+}
+@media (max-width: 900px) {
+  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .hero-grid-glow { width: min(450px, 100%); right: 0; }
+}
+@media (max-width: 640px) {
+  .hero { display: flex; flex-direction: column; align-items: stretch; }
+  .hero-grid-glow { width: 100%; right: 0; top: 250px; }
+  .hero-copy > .eyebrow { white-space: normal; flex-wrap: wrap; }
 }
