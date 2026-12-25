@@ -189,8 +189,8 @@ export const MobileNav = ({ children, className, visible }: MobileNavProps) => {
         damping: 50,
       }}
       className={cn(
-        "pointer-events-auto relative z-50 mx-auto flex w-full max-w-[calc(100vw-1.5rem)] flex-col items-center justify-between rounded-full bg-[#060b1e]/35 border border-white/15 px-3 py-2 backdrop-blur-xl transition-colors duration-300 lg:hidden",
-        visible && "bg-[#060b1e]/55 border-white/20",
+        "pointer-events-auto relative z-50 mx-auto flex w-full max-w-full flex-col items-center justify-between rounded-full bg-[#060b1e]/85 border border-white/15 px-3 py-2 backdrop-blur-xl transition-colors duration-300 lg:hidden",
+        visible && "bg-[#060b1e]/95 border-white/20",
         className,
       )}
     >
@@ -229,7 +229,7 @@ export const MobileNavMenu = ({
           exit={{ opacity: 0, y: -8 }}
           transition={{ duration: 0.2 }}
           className={cn(
-            "absolute inset-x-0 top-16 z-50 flex w-full flex-col items-start justify-start gap-3 rounded-2xl bg-[#060b1e]/65 backdrop-blur-2xl border border-white/15 px-5 py-6 shadow-2xl",
+            "absolute inset-x-0 top-16 z-[70] flex w-full flex-col items-start justify-start gap-2 rounded-2xl bg-[#060b1e] border border-white/20 px-4 py-5 shadow-[0_24px_60px_rgba(0,0,0,0.9)]",
             className,
           )}
         >
